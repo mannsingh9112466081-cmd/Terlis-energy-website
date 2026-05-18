@@ -13,24 +13,28 @@
   'use strict';
 
   /* ── Helpers ─────────────────────────────────────────────── */
-
+  // These are "helper functions". Instead of writing `document.querySelector` every time we want to find an element on the page, we create a short alias `$` for it.
   /** Returns the element matching the selector, or null */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   /** Returns all elements matching the selector */
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   /* ── 1. Dynamic Copyright Year ───────────────────────────── */
+  // This automatically finds the current year and puts it into the footer (e.g. 2026), so we don't have to update it manually every year.
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ── 2. Sticky Header Shadow ─────────────────────────────── */
+  // This code watches when you scroll the page down. If you scroll down a little bit (more than 10 pixels), it adds a shadow to the header to make it pop out.
   const header = $('#site-header');
 
   function onScroll() {
     if (!header) return;
     if (window.scrollY > 10) {
+      // Add the 'scrolled' class (which has the shadow in CSS)
       header.classList.add('scrolled');
     } else {
+      // Remove it when we're at the top of the page
       header.classList.remove('scrolled');
     }
     updateActiveNavLink();
@@ -39,6 +43,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ── 3. Active Nav Link ──────────────────────────────────── */
+  // This section highlights the correct link in the top menu depending on what part of the page you are currently viewing.
   // Sections to track (in page order)
   const sections = ['home', 'solutions', 'contact'];
   const navLinks = {
@@ -55,7 +60,7 @@
     sections.forEach(id => {
       const el = document.getElementById(id);
       if (el && el.offsetTop <= scrollY) {
-        current = id;
+        current = id; // Update 'current' if we scrolled past this section
       }
     });
 
@@ -63,19 +68,21 @@
     Object.entries(navLinks).forEach(([id, link]) => {
       if (!link) return;
       if (id === current) {
-        link.classList.add('active');
+        link.classList.add('active'); // Highlight this link
       } else {
-        link.classList.remove('active');
+        link.classList.remove('active'); // Remove highlight from others
       }
     });
   }
 
   /* ── 4. Mobile Hamburger Menu ────────────────────────────── */
+  // This handles opening and closing the menu on small screens (like mobile phones) when you click the hamburger icon (the 3 lines).
   const navToggle = $('#nav-toggle');
   const navMenu   = $('#nav-links');
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
+      // .toggle() will add the class 'open' if it's not there, or remove it if it is.
       const isOpen = navMenu.classList.toggle('open');
       navToggle.classList.toggle('open', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
@@ -118,8 +125,10 @@
   });
 
   /* ── 6. Scroll-Reveal (IntersectionObserver) ─────────────── */
+  // This adds a cool animation effect where things fade in and slide up when you scroll down to them.
   // All elements with class .reveal fade-in when they enter the viewport.
   function initReveal() {
+    // Check if the browser supports this feature. If not, just show everything right away.
     if (!('IntersectionObserver' in window)) {
       // Fallback: make everything visible immediately
       $$('.reveal').forEach(el => el.classList.add('visible'));
@@ -130,8 +139,9 @@
       (entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
+            // When the element is on the screen, add 'visible' class to trigger CSS animation
             entry.target.classList.add('visible');
-            // Unobserve after animation plays once
+            // Stop watching this element so it doesn't animate again if we scroll up and down
             observer.unobserve(entry.target);
           }
         });
@@ -143,6 +153,7 @@
       }
     );
 
+    // Tell our observer to watch all elements that have the "reveal" class
     $$('.reveal').forEach(el => observer.observe(el));
   }
 
