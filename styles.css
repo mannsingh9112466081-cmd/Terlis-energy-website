@@ -754,3 +754,73 @@ a.contact-link:hover { color: #fff; }
     padding: var(--space-lg);
   }
 }
+
+/* ── 11. WHATSAPP FLOATING ACTION BUTTON ─────────────────────── */
+.whatsapp-fab {
+  /* Positioning */
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+
+  /* Shape */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+
+  /* Colour — WhatsApp green, slightly muted to match the site palette */
+  background-color: #25D366;
+  color: #ffffff;
+
+  /* Soft elevation */
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35),
+              0 2px 6px  rgba(0, 0, 0, 0.12);
+
+  /* Smooth transitions */
+  transition: transform      240ms var(--ease-out),
+              box-shadow     240ms var(--ease-out),
+              background-color 240ms var(--ease-out);
+
+  /* Accessibility */
+  outline-offset: 3px;
+}
+
+.whatsapp-fab:hover {
+  background-color: #1ebe5d;                       /* slightly deeper green */
+  transform: scale(1.1) translateY(-2px);          /* gentle lift */
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45),
+              0 4px 10px  rgba(0, 0, 0, 0.14);
+}
+
+.whatsapp-fab:active {
+  transform: scale(1.03) translateY(0);
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.30);
+}
+
+.whatsapp-fab:focus-visible {
+  outline: 3px solid #25D366;
+}
+
+.whatsapp-fab__icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* Nudge button up on mobile so it clears the browser nav bar */
+@media (max-width: 480px) {
+  .whatsapp-fab {
+    bottom: 20px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+  }
+  .whatsapp-fab__icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
