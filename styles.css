@@ -13,8 +13,8 @@
   --bg-card:      #163832;   /* card / container blocks           */
   --accent:       #235347;   /* sub-headers, borders, accents     */
   --text:         #DAF1DE;   /* primary text — maximum contrast   */
-  --text-muted:   rgba(218, 241, 222, 0.45);
-  --text-dim:     rgba(218, 241, 222, 0.25);
+  --text-muted:   rgba(218, 241, 222, 0.55);  /* lifted for readability  */
+  --text-dim:     rgba(218, 241, 222, 0.40);  /* placeholder — legible   */
 
   /* ─ Typography ─ */
   --font-display: 'Montserrat', system-ui, sans-serif;
@@ -45,14 +45,43 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--bg-deep);
-  color: var(--text);
+  color: var(--text);           /* #DAF1DE — cascade root for all text   */
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Vertical gradient across the whole page */
+/* ── GLOBAL TYPOGRAPHY ANCHORS ──────────────────────────────────
+   Explicitly forces correct colours on every text element so that
+   no browser default or third-party reset can override the dark
+   theme.  These sit below the body rule so they win specificity.
+   ─────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);           /* #DAF1DE — all headings               */
+  font-family: var(--font-display);
+}
+
+p, li, dd, dt, span, label {
+  color: inherit;               /* inherit from closest ancestor (#DAF1DE) */
+}
+
+a {
+  color: var(--text);           /* #DAF1DE base — overrides user-agent blue */
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+a:hover {
+  color: #FFFFFF;               /* pure white on hover — clear interaction cue */
+}
+
+/* Navigation, contact, footer links get their own colour tokens
+   via component rules below — this global rule is just the safety net. */
+
+/* Vertical gradient across the whole page.
+   STACKING FIX: z-index:-1 (was -2). Keeps it behind all content
+   without going so far negative it slips under flex children whose
+   stacking contexts haven't been explicitly set. */
 body::before {
   content: '';
   position: fixed;
@@ -63,24 +92,52 @@ body::before {
     var(--bg-mid)  55%,
     var(--bg-deep) 100%
   );
-  z-index: -2;
+  z-index: -1;
   pointer-events: none;
 }
 
-img   { max-width: 100%; height: auto; display: block; }
-ul    { list-style: none; }
-a     { color: inherit; text-decoration: none; }
+img    { max-width: 100%; height: auto; display: block; }
+ul     { list-style: none; }
 button { cursor: pointer; border: none; background: transparent; font-family: inherit; }
+/* <a> base colour is set in the GLOBAL TYPOGRAPHY ANCHORS block above */
 
 /* ── 3. SCROLL-REVEAL ─────────────────────────────────────────── */
+/*
+   ROOT-CAUSE FIX: We use a CSS @keyframes fallback animation so that
+   text is ALWAYS visible — even if the IntersectionObserver fires late,
+   the element is already in the viewport on load, or JS is blocked.
+
+   How it works:
+     - The element starts at opacity:0 / translateY(32px)
+     - @keyframes reveal-fallback fires after a 0.3s delay, animating
+       the element to opacity:1 / translateY(0) and keeping it there
+       via animation-fill-mode: forwards
+     - When JS adds .visible, the transition takes over instantly and
+       the animation becomes irrelevant (transition wins after .visible
+       is set because the property values match)
+     - Result: text is NEVER permanently hidden
+*/
+@keyframes reveal-fallback {
+  from { opacity: 0;  transform: translateY(32px); }
+  to   { opacity: 1;  transform: translateY(0);    }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(32px);
+  /* JS-driven transition (fast path) */
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  /* CSS fallback — fires after 0.3s regardless of JS */
+  animation: reveal-fallback var(--dur) var(--ease) 0.3s forwards;
+  /* Guarantee element is above body::before gradient layer */
+  position: relative;
+  z-index: 1;
 }
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+  /* Stop the fallback animation — JS already made element visible */
+  animation: none;
 }
 
 /* ── 4. REUSABLE SIDE RAIL ───────────────────────────────────── */
@@ -233,7 +290,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   transition: width 0.3s var(--ease);
 }
 .nav-link:hover,
-.nav-link.active { color: var(--text); }
+.nav-link.active { color: #FFFFFF; }        /* white on active/hover   */
 .nav-link:hover::after,
 .nav-link.active::after { width: 100%; }
 
@@ -257,7 +314,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
 .nav-toggle.open .hbar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
 
-/* ── 6. HERO SECTION (.01) ───────────────────────────────────── */
+/* ── 6. HERO SECTION (.01) ─────────────────────────────────── */
 .s-hero {
   position: relative;
   min-height: 100vh;
@@ -265,9 +322,11 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   align-items: stretch;
   padding-top: 72px; /* clear fixed header */
   overflow: hidden;
+  z-index: 1;          /* own stacking context above body::before         */
+  isolation: isolate;  /* self-contained: children can't bleed outside     */
 }
 
-/* Giant background TERLIS text */
+/* Giant background TERLIS text — sits at z-index:0, BEHIND .hero-body's z-index:2 */
 .hero-bg-text {
   position: absolute;
   bottom: -0.15em;
@@ -283,10 +342,11 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
-  z-index: 0;
+  z-index: 0;   /* explicitly below hero-body */
 }
 
-/* Hero body — the central text block */
+/* Hero body — the central text block
+   z-index:2 puts it clearly above .hero-bg-text (z-index:0) */
 .hero-body {
   flex: 1;
   display: flex;
@@ -294,7 +354,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   justify-content: center;
   padding: var(--gutter) 4rem;
   position: relative;
-  z-index: 1;
+  z-index: 2;           /* above .hero-bg-text and body::before           */
 }
 
 .hero-eyebrow {
@@ -394,7 +454,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
 }
 
 
-/* ── 7. SOLUTIONS SECTION (.02) ──────────────────────────────── */
+/* ── 7. SOLUTIONS SECTION (.02) ────────────────────────────── */
 .s-solutions {
   display: flex;
   align-items: stretch;
@@ -402,6 +462,9 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   background: var(--bg-mid);
   border-top: 1px solid var(--accent);
   border-bottom: 1px solid var(--accent);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
 }
 
 .solutions-body {
@@ -409,6 +472,8 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   padding: clamp(3rem, 7vw, 6rem) 4rem;
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1;
 }
 
 /* Header row */
@@ -445,7 +510,12 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   flex: 1;
 }
 
-/* Card base */
+/* Card base
+   STACKING FIX:
+   - isolation:isolate creates a self-contained stacking context so
+     ::before (the accent top-bar) can use z-index without escaping
+   - overflow:hidden kept so the top-bar clip works correctly
+   - All text child elements get z-index:1 via .sol-card > * rule below */
 .sol-card {
   background: var(--bg-card);
   padding: 2.5rem 2rem;
@@ -456,7 +526,9 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease);
   position: relative;
   overflow: hidden;
+  isolation: isolate;   /* self-contained stacking context               */
 }
+/* Top accent bar lives at z-index:-1 INSIDE the card's isolated context */
 .sol-card::before {
   content: '';
   position: absolute;
@@ -466,6 +538,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s var(--ease);
+  z-index: -1;   /* stays behind card text, inside isolated context       */
 }
 .sol-card:hover {
   border-color: var(--accent);
@@ -473,6 +546,12 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   transform: translateY(-4px);
 }
 .sol-card:hover::before { transform: scaleX(1); }
+
+/* ALL direct children of a card sit above the ::before accent bar */
+.sol-card > * {
+  position: relative;
+  z-index: 1;
+}
 
 /* Featured card (LFP) has offset top padding to create asymmetry */
 .sol-card--featured {
@@ -517,12 +596,12 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   color: var(--text);
 }
 
-/* Card body */
+/* Card body — boosted to 70% opacity for clear readability on dark card */
 .sol-card__body {
   font-family: var(--font-body);
   font-size: 0.8rem;
   line-height: 1.8;
-  color: var(--text-muted);
+  color: rgba(218, 241, 222, 0.72);   /* #DAF1DE at 72% — readable on #163832 */
   flex: 1;
 }
 
@@ -538,18 +617,26 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: var(--accent);
+  color: var(--text);                  /* #DAF1DE — high contrast on dark card */
   border: 1px solid var(--accent);
   padding: 0.35em 0.8em;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.sol-card__tags li:hover {
+  background: var(--accent);
+  color: #FFFFFF;
 }
 
 
-/* ── 8. CONTACT SECTION (.03) ────────────────────────────────── */
+/* ── 8. CONTACT SECTION (.03) ─────────────────────────────── */
 .s-contact {
   display: flex;
   align-items: stretch;
   min-height: 100vh;
   background: var(--bg-deep);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
 }
 
 .contact-body {
@@ -557,15 +644,19 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   min-height: 100vh;
+  position: relative;  /* child panes stack correctly                     */
+  z-index: 1;
 }
 
-/* Left info pane */
+/* Left info pane — explicit stacking */
 .contact-info {
   padding: clamp(4rem, 8vw, 7rem) 3.5rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
   border-right: 1px solid var(--accent);
+  position: relative;
+  z-index: 1;
 }
 
 .contact-title {
@@ -614,21 +705,23 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   color: var(--text-muted);
 }
 .contact-link {
-  color: var(--text);
+  color: var(--text);                  /* #DAF1DE base                     */
   transition: color 0.3s var(--ease), letter-spacing 0.3s var(--ease);
 }
 .contact-link:hover {
-  color: var(--accent);
+  color: #FFFFFF;                      /* pure white on hover               */
   letter-spacing: 0.05em;
 }
 
-/* Right form pane */
+/* Right form pane — explicit stacking so inputs/labels sit above bg */
 .contact-form-wrap {
   background: var(--bg-card);
   padding: clamp(4rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
+  z-index: 1;
 }
 
 .contact-form { display: flex; flex-direction: column; gap: 2rem; }
@@ -656,17 +749,23 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--accent);
-  color: var(--text);
+  color: #DAF1DE;                      /* explicit — not relying on cascade  */
   font-family: var(--font-body);
   font-size: 0.9rem;
   padding: 0.8em 0;
   outline: none;
-  transition: border-color 0.3s var(--ease);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
   resize: none;
   width: 100%;
+  caret-color: #DAF1DE;               /* cursor colour matches text         */
 }
-.form-input::placeholder { color: var(--text-dim); }
-.form-input:focus { border-bottom-color: var(--text); }
+/* Placeholder — clearly readable at 55% opacity against dark card bg */
+.form-input::placeholder         { color: rgba(218, 241, 222, 0.50); }
+::-webkit-input-placeholder      { color: rgba(218, 241, 222, 0.50); }
+::-moz-placeholder               { color: rgba(218, 241, 222, 0.50); opacity: 1; }
+:-ms-input-placeholder           { color: rgba(218, 241, 222, 0.50); }
+.form-input:focus                 { border-bottom-color: #DAF1DE; }
+.form-input:focus::placeholder    { color: rgba(218, 241, 222, 0.25); }
 
 .form-textarea {
   min-height: 100px;
@@ -692,7 +791,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
 }
 .form-submit:hover {
   background: var(--accent);
-  color: var(--text);
+  color: #FFFFFF;                      /* white text on accent hover         */
 }
 .form-submit svg { width: 16px; height: 16px; flex-shrink: 0; }
 
@@ -727,7 +826,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   color: var(--text-muted);
   transition: color 0.3s var(--ease);
 }
-.footer-link:hover { color: var(--text); }
+.footer-link:hover { color: #FFFFFF; }  /* white on hover — clear feedback  */
 
 
 /* ── 10. WHATSAPP FAB ─────────────────────────────────────────── */
