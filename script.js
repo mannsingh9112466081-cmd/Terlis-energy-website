@@ -1,94 +1,74 @@
 /**
- * TERLIS POWER SYSTEM PVT LTD — Main Script
+ * TERLIS ENERGY — Main Script (Dark Minimalist Portfolio)
  * Features:
- *  1. Sticky header shadow on scroll
- *  2. Active nav link highlighting based on scroll position
- *  3. Mobile hamburger menu toggle
- *  4. Scroll-reveal animation (IntersectionObserver)
- *  5. Dynamic copyright year
- *  6. Smooth scroll for anchor links (fallback for older browsers)
+ *  1. Dynamic copyright year
+ *  2. Sticky header: background & shadow on scroll
+ *  3. Active nav link highlighting based on visible section
+ *  4. Mobile hamburger menu toggle
+ *  5. Scroll-reveal fade-in animation (IntersectionObserver)
+ *  6. Smooth scroll fallback for anchor links
+ *  7. Contact form submission handler (client-side feedback)
+ *  8. Staggered reveal delays for card grids
  */
 
 (function () {
   'use strict';
 
   /* ── Helpers ─────────────────────────────────────────────── */
-  // These are "helper functions". Instead of writing `document.querySelector` every time we want to find an element on the page, we create a short alias `$` for it.
-  /** Returns the element matching the selector, or null */
-  const $ = (sel, ctx = document) => ctx.querySelector(sel);
-  /** Returns all elements matching the selector */
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  /* ── 1. Dynamic Copyright Year ───────────────────────────── */
-  // This automatically finds the current year and puts it into the footer (e.g. 2026), so we don't have to update it manually every year.
+  /* ── 1. Dynamic Year ─────────────────────────────────────── */
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ── 2. Sticky Header Shadow ─────────────────────────────── */
-  // This code watches when you scroll the page down. If you scroll down a little bit (more than 10 pixels), it adds a shadow to the header to make it pop out.
+  /* ── 2. Sticky Header ────────────────────────────────────── */
   const header = $('#site-header');
 
-  function onScroll() {
+  function handleScroll() {
     if (!header) return;
-    if (window.scrollY > 10) {
-      // Add the 'scrolled' class (which has the shadow in CSS)
-      header.classList.add('scrolled');
-    } else {
-      // Remove it when we're at the top of the page
-      header.classList.remove('scrolled');
-    }
-    updateActiveNavLink();
+    header.classList.toggle('scrolled', window.scrollY > 20);
+    updateActiveNav();
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // set initial state
 
   /* ── 3. Active Nav Link ──────────────────────────────────── */
-  // This section highlights the correct link in the top menu depending on what part of the page you are currently viewing.
-  // Sections to track (in page order)
-  const sections = ['home', 'solutions', 'contact'];
-  const navLinks = {
+  const sections  = ['home', 'solutions', 'contact'];
+  const navLinksMap = {
     home:      $('#nav-home'),
     solutions: $('#nav-solutions'),
     contact:   $('#nav-contact'),
   };
 
-  function updateActiveNavLink() {
-    const scrollY = window.scrollY + 100; // offset for header height
-
-    // Find which section we are currently within
+  function updateActiveNav() {
+    const scrollY = window.scrollY + 120;
     let current = sections[0];
+
     sections.forEach(id => {
       const el = document.getElementById(id);
-      if (el && el.offsetTop <= scrollY) {
-        current = id; // Update 'current' if we scrolled past this section
-      }
+      if (el && el.offsetTop <= scrollY) current = id;
     });
 
-    // Toggle .active class on the corresponding nav link
-    Object.entries(navLinks).forEach(([id, link]) => {
+    Object.entries(navLinksMap).forEach(([id, link]) => {
       if (!link) return;
-      if (id === current) {
-        link.classList.add('active'); // Highlight this link
-      } else {
-        link.classList.remove('active'); // Remove highlight from others
-      }
+      link.classList.toggle('active', id === current);
     });
   }
 
-  /* ── 4. Mobile Hamburger Menu ────────────────────────────── */
-  // This handles opening and closing the menu on small screens (like mobile phones) when you click the hamburger icon (the 3 lines).
+  /* ── 4. Mobile Hamburger ─────────────────────────────────── */
   const navToggle = $('#nav-toggle');
   const navMenu   = $('#nav-links');
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
-      // .toggle() will add the class 'open' if it's not there, or remove it if it is.
       const isOpen = navMenu.classList.toggle('open');
       navToggle.classList.toggle('open', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Close menu when a nav link is clicked (for same-page navigation)
+    // Close on link click
     $$('.nav-link', navMenu).forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
@@ -97,8 +77,8 @@
       });
     });
 
-    // Close menu on outside click
-    document.addEventListener('click', (e) => {
+    // Close on outside click
+    document.addEventListener('click', e => {
       if (!header.contains(e.target)) {
         navMenu.classList.remove('open');
         navToggle.classList.remove('open');
@@ -108,57 +88,96 @@
   }
 
   /* ── 5. Smooth Scroll Fallback ───────────────────────────── */
-  // Most modern browsers support `scroll-behavior: smooth` in CSS,
-  // but this JS fallback handles anchor clicks for older browsers.
   $$('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href').slice(1);
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl) return;
-
-      // Let the browser handle it natively if supported
+      const id  = this.getAttribute('href').slice(1);
+      const el  = document.getElementById(id);
+      if (!el) return;
       if ('scrollBehavior' in document.documentElement.style) return;
-
       e.preventDefault();
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
   /* ── 6. Scroll-Reveal (IntersectionObserver) ─────────────── */
-  // This adds a cool animation effect where things fade in and slide up when you scroll down to them.
-  // All elements with class .reveal fade-in when they enter the viewport.
   function initReveal() {
-    // Check if the browser supports this feature. If not, just show everything right away.
     if (!('IntersectionObserver' in window)) {
-      // Fallback: make everything visible immediately
       $$('.reveal').forEach(el => el.classList.add('visible'));
       return;
     }
 
+    // Add staggered delays to sibling cards within grids
+    $$('.solutions-grid').forEach(grid => {
+      $$('.sol-card', grid).forEach((card, i) => {
+        card.style.transitionDelay = `${i * 0.12}s`;
+      });
+    });
+
     const observer = new IntersectionObserver(
-      (entries) => {
+      entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            // When the element is on the screen, add 'visible' class to trigger CSS animation
             entry.target.classList.add('visible');
-            // Stop watching this element so it doesn't animate again if we scroll up and down
             observer.unobserve(entry.target);
           }
         });
       },
       {
         root: null,
-        rootMargin: '0px 0px -60px 0px', // trigger slightly before element is fully visible
-        threshold: 0.1,
+        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.08,
       }
     );
 
-    // Tell our observer to watch all elements that have the "reveal" class
     $$('.reveal').forEach(el => observer.observe(el));
+  }
+
+  /* ── 7. Contact Form Handler ─────────────────────────────── */
+  const contactForm = $('#contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const btn  = $('#btn-send', this);
+      const name = $('#cf-name', this).value.trim();
+
+      // Basic validation feedback
+      if (!name) {
+        $('#cf-name', this).focus();
+        return;
+      }
+
+      // Optimistic UI update
+      if (btn) {
+        btn.textContent = 'MESSAGE SENT ✓';
+        btn.style.background = 'var(--accent)';
+        btn.style.color = 'var(--text)';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          this.reset();
+          btn.textContent = 'SEND MESSAGE';
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.disabled = false;
+
+          // Re-add the arrow SVG
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.innerHTML = '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>';
+          btn.appendChild(svg);
+        }, 3000);
+      }
+    });
   }
 
   /* ── Init ────────────────────────────────────────────────── */
   initReveal();
-  onScroll(); // set initial state
 
 })();

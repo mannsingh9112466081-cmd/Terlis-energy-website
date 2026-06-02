@@ -6,341 +6,361 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Terlis Power System Pvt Ltd — Pune's premier provider of non-conventional and green energy solutions, specialising in Solar Integration and Battery Energy Storage Systems." />
-  <title>Terlis Power System Pvt Ltd | Clean &amp; Green Energy, Pune</title>
-  <!-- The <link> tags below connect this HTML file to external resources like fonts (from Google Fonts) and our own styles.css file which makes the page look pretty. -->
+  <title>Terlis Energy | Clean &amp; Green Energy Pioneer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
 
-  <!-- HEADER / NAVIGATION -->
-  <!-- The <header> tag represents the top section of the website. It contains the navigation menu (links to different parts of the page) and the logo. -->
-  <header class="site-header" id="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a href="#home" class="nav-logo" aria-label="Terlis Power System — Home">
-        <img src="terlis%20logo.png" alt="Terlis Power System Pvt Ltd Logo" class="logo-img" />
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  GLOBAL NAVIGATION                                         -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <!-- Brand wordmark -->
+      <a href="#home" class="nav-brand" aria-label="Terlis Energy — Home">
+        <span class="brand-word">TERLIS</span>
+        <span class="brand-sub">ENERGY</span>
       </a>
+
+      <!-- Desktop links (right side) -->
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="#home" class="nav-link" id="nav-home">Home</a></li>
-        <li><a href="#solutions" class="nav-link" id="nav-solutions">Solutions</a></li>
-        <li><a href="#contact" class="nav-link" id="nav-contact">Contact</a></li>
+        <li><a href="#home"      class="nav-link" id="nav-home">HOME</a></li>
+        <li><a href="#solutions" class="nav-link" id="nav-solutions">SOLUTIONS</a></li>
+        <li><a href="#contact"   class="nav-link" id="nav-contact">CONTACT</a></li>
       </ul>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+
+      <!-- Mobile hamburger -->
+      <button class="nav-toggle" id="nav-toggle"
+        aria-label="Toggle navigation menu" aria-expanded="false"
         aria-controls="nav-links">
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
+        <span class="hbar"></span>
+        <span class="hbar"></span>
+        <span class="hbar"></span>
       </button>
     </nav>
   </header>
 
-  <main>
-    <!-- The <main> tag contains the primary content of the website. Everything inside here is unique to this page. -->
 
-    <!-- HERO SECTION -->
-    <!-- The "Hero" section is the large, eye-catching introduction area at the very top of the page. It usually has a big headline and a call-to-action button. -->
-    <section class="hero" id="home" aria-label="Hero — Introduction">
-      <div class="hero-ring" aria-hidden="true"></div>
-      <div class="container hero-content reveal">
-        <span class="hero-eyebrow">Non-Conventional Energy Pioneer</span>
-        <h1 class="hero-headline">
-          Powering Tomorrow<br />
-          <span class="accent-text">Sustainably.</span>
-        </h1>
-        <p class="hero-mission">
-          Terlis Power System Pvt Ltd delivers cutting-edge conventional, non-conventional,
-          and green energy solutions — from rooftop solar to advanced battery storage —
-          engineered for India's energy future.
-        </p>
-        <a href="#solutions" class="btn btn-primary" id="cta-explore">
-          Explore Solutions
-          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-            aria-hidden="true">
-            <path fill-rule="evenodd"
-              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-              clip-rule="evenodd" />
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  SECTION .01 — HERO                                        -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="s-hero" id="home" aria-label="Hero — Introduction">
+
+      <!-- Left sidebar: section number + social links -->
+      <aside class="side-rail side-rail--left" aria-label="Section number and social links">
+        <span class="section-num" aria-hidden="true">.01</span>
+        <div class="social-links" role="list" aria-label="Social media links">
+          <a href="https://wa.me/919518749403" class="social-link" role="listitem"
+            target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+            </svg>
+            <span class="social-label">WA</span>
+          </a>
+          <a href="mailto:info@terlis.in" class="social-link" role="listitem"
+            aria-label="Email us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span class="social-label">ML</span>
+          </a>
+          <a href="https://www.linkedin.com" class="social-link" role="listitem"
+            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+              <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+            </svg>
+            <span class="social-label">LI</span>
+          </a>
+        </div>
+        <!-- vertical scroll indicator line -->
+        <div class="scroll-line" aria-hidden="true"></div>
+      </aside>
+
+      <!-- Hero main content -->
+      <div class="hero-body">
+        <p class="hero-eyebrow reveal">NON-CONVENTIONAL ENERGY</p>
+        <h1 class="hero-title reveal">TERLIS</h1>
+        <p class="hero-subtitle reveal">ENERGY PIONEER</p>
+
+        <div class="hero-meta reveal">
+          <div class="meta-item">
+            <span class="meta-num">100+</span>
+            <span class="meta-label">PROJECTS</span>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-item">
+            <span class="meta-num">3</span>
+            <span class="meta-label">VERTICALS</span>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-item">
+            <span class="meta-num">PUNE</span>
+            <span class="meta-label">HQ</span>
+          </div>
+        </div>
+
+        <a href="#solutions" class="hero-cta reveal" id="cta-explore">
+          <span>EXPLORE SOLUTIONS</span>
+          <svg class="cta-arrow" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
           </svg>
         </a>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-number">100+</span>
-            <span class="stat-label">Projects Delivered</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-item">
-            <span class="stat-number">3</span>
-            <span class="stat-label">Energy Verticals</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-item">
-            <span class="stat-number">Pune</span>
-            <span class="stat-label">Headquarters</span>
-          </div>
-        </div>
       </div>
+
+      <!-- Right side: logo + decorative text -->
+      <aside class="side-rail side-rail--right" aria-hidden="true">
+        <img src="terlis%20logo.png" alt="" class="hero-logo-mark" />
+        <span class="vertical-text">PUNE · INDIA · 2024</span>
+      </aside>
+
+      <!-- Decorative large bg text -->
+      <span class="hero-bg-text" aria-hidden="true">TERLIS</span>
+
     </section>
 
-    <!-- SOLUTIONS SECTION -->
-    <!-- The <section> tag is used to group related content together. This section describes the services or "solutions" the company offers. -->
-    <section class="solutions" id="solutions" aria-label="Our Solutions">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">What We Do</span>
-          <h2 class="section-title">Our Core Technologies</h2>
-          <p class="section-intro">
-            We integrate proven renewable technologies with innovative energy storage to deliver
-            reliable, cost-effective, and sustainable power systems for residential, commercial,
-            and industrial clients across India.
-          </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  SECTION .02 — SOLUTIONS                                   -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="s-solutions" id="solutions" aria-label="Our Solutions">
+
+      <!-- Left rail -->
+      <aside class="side-rail side-rail--left" aria-hidden="true">
+        <span class="section-num">.02</span>
+        <div class="scroll-line"></div>
+      </aside>
+
+      <div class="solutions-body">
+
+        <!-- Section header row -->
+        <div class="solutions-header reveal">
+          <span class="section-eyebrow">WHAT WE DO</span>
+          <h2 class="solutions-title">SOLUTIONS</h2>
         </div>
 
+        <!-- 3-column asymmetric card grid -->
         <div class="solutions-grid">
 
-          <!-- CARD 1: Solar Energy -->
-          <!-- We use the <article> tag for content that could make sense on its own, like a card describing a specific service. -->
-          <article class="solution-card reveal" id="card-solar" aria-label="Solar Energy Integration">
-            <div class="card-icon-wrap" aria-hidden="true">
-              <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5" />
-                <line x1="12" y1="1" x2="12" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="1" y1="12" x2="3" y2="12" />
-                <line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          <!-- Card 1: Solar -->
+          <article class="sol-card reveal" id="card-solar" aria-label="Solar Integration">
+            <div class="sol-card__num" aria-hidden="true">01</div>
+            <div class="sol-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
               </svg>
             </div>
-            <h3 class="card-title">Solar Energy Integration</h3>
-            <p class="card-desc">
-              From rooftop installations to large-scale industrial solar farms, we design,
-              supply, and commission complete photovoltaic systems tailored to your load
-              profile and budget. Our turnkey approach covers feasibility to grid synchronisation
-              and long-term O&amp;M support.
+            <h3 class="sol-card__title">SOLAR<br/>INTEGRATION</h3>
+            <p class="sol-card__body">
+              Rooftop to industrial-scale photovoltaic systems — grid-tied,
+              off-grid, and hybrid. Turnkey design, supply, and commissioning
+              tailored to your load profile.
             </p>
-            <ul class="tag-list" role="list" aria-label="Solar solution types">
-              <li class="tag">Grid-Tied</li>
-              <li class="tag">Off-Grid</li>
-              <li class="tag">Rooftop</li>
-              <li class="tag">Industrial</li>
-              <li class="tag">Hybrid</li>
+            <ul class="sol-card__tags" aria-label="Solution types">
+              <li>GRID-TIED</li>
+              <li>OFF-GRID</li>
+              <li>HYBRID</li>
             </ul>
           </article>
 
-          <!-- CARD 2: BESS -->
-          <article class="solution-card bess-card reveal" id="card-bess" aria-label="Battery Energy Storage Systems">
-            <div class="card-icon-wrap" aria-hidden="true">
-              <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="18" height="11" rx="2" ry="2" />
-                <path d="M22 11v3" />
-                <line x1="6" y1="12.5" x2="10" y2="12.5" />
-                <line x1="14" y1="10.5" x2="14" y2="14.5" />
-                <line x1="12" y1="12.5" x2="16" y2="12.5" />
+          <!-- Card 2: LFP -->
+          <article class="sol-card sol-card--featured reveal" id="card-lfp" aria-label="LFP Battery Storage">
+            <div class="sol-card__num" aria-hidden="true">02</div>
+            <div class="sol-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="18" height="11" rx="2"/>
+                <path d="M22 11v3"/>
+                <line x1="6" y1="12.5" x2="10" y2="12.5"/>
+                <line x1="14" y1="10.5" x2="14" y2="14.5"/>
+                <line x1="12" y1="12.5" x2="16" y2="12.5"/>
               </svg>
             </div>
-            <h3 class="card-title">Battery Energy Storage Systems <span class="card-subtitle">(BESS)</span></h3>
-            <p class="card-desc">
-              Our BESS solutions bridge the gap between intermittent renewable generation and
-              consistent power delivery. We engineer, supply, and integrate complete energy
-              storage systems — from compact commercial units to multi-MWh grid-scale arrays.
+            <h3 class="sol-card__title">LFP BATTERY<br/>STORAGE</h3>
+            <p class="sol-card__body">
+              Lithium Iron Phosphate — the benchmark for safe, long-cycle
+              stationary storage. 3,000–6,000+ cycles, superior thermal
+              stability, 10+ year design life for commercial &amp; industrial BESS.
             </p>
-            <ul class="tag-list" role="list" aria-label="BESS application types">
-              <li class="tag">Commercial</li>
-              <li class="tag">Industrial</li>
-              <li class="tag">Grid-Scale</li>
-              <li class="tag">Peak Shaving</li>
+            <ul class="sol-card__tags" aria-label="LFP application types">
+              <li>COMMERCIAL</li>
+              <li>INDUSTRIAL</li>
+              <li>GRID-SCALE</li>
             </ul>
+          </article>
 
-            <!-- Battery Technology Sub-cards -->
-            <div class="tech-sub-cards">
-
-              <div class="tech-sub-card" id="tech-lfp" aria-label="LFP Battery Technology">
-                <div class="tech-sub-header">
-                  <span class="tech-badge lfp-badge">LFP</span>
-                  <h4 class="tech-title">Lithium Iron Phosphate</h4>
-                </div>
-                <p class="tech-desc">
-                  The benchmark for safe, long-cycle stationary storage. LFP chemistry offers
-                  exceptional thermal stability and delivers <strong>3,000–6,000+ charge cycles</strong>,
-                  making it the preferred choice for commercial and industrial BESS applications.
-                </p>
-                <ul class="tech-features" role="list">
-                  <li>Superior thermal &amp; chemical stability</li>
-                  <li>Extended lifecycle — 10+ year design life</li>
-                  <li>High charge/discharge rate capability</li>
-                  <li>Proven at scale across global deployments</li>
-                </ul>
-              </div>
-
-              <div class="tech-sub-card sodium-card" id="tech-sodium" aria-label="Sodium-ion Battery Technology">
-                <div class="tech-sub-header">
-                  <span class="tech-badge sodium-badge">Na-ion</span>
-                  <h4 class="tech-title">Sodium-ion Technology</h4>
-                </div>
-                <p class="tech-desc">
-                  The next frontier in sustainable storage. Sodium-ion batteries eliminate
-                  dependence on scarce lithium and cobalt, unlocking <strong>lower cost per kWh</strong>
-                  at scale while maintaining strong cycle performance.
-                </p>
-                <ul class="tech-features" role="list">
-                  <li>Earth-abundant raw materials — no lithium, no cobalt</li>
-                  <li>Lower levelised cost of storage (LCOS)</li>
-                  <li>Excellent low-temperature performance</li>
-                  <li>Compatible with existing BMS infrastructure</li>
-                </ul>
-              </div>
-
-            </div><!-- /tech-sub-cards -->
+          <!-- Card 3: Sodium-ion -->
+          <article class="sol-card reveal" id="card-sodium" aria-label="Sodium-Ion Systems">
+            <div class="sol-card__num" aria-hidden="true">03</div>
+            <div class="sol-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="sol-card__title">SODIUM-ION<br/>SYSTEMS</h3>
+            <p class="sol-card__body">
+              Next-generation storage with earth-abundant materials — zero
+              lithium, zero cobalt. Lower LCOS, excellent low-temperature
+              performance, compatible with existing BMS infrastructure.
+            </p>
+            <ul class="sol-card__tags" aria-label="Na-ion highlights">
+              <li>NA-ION</li>
+              <li>LOW-COST</li>
+              <li>SCALABLE</li>
+            </ul>
           </article>
 
         </div><!-- /solutions-grid -->
       </div>
+
+      <!-- right decorative rail -->
+      <aside class="side-rail side-rail--right" aria-hidden="true">
+        <span class="vertical-text">CLEAN · GREEN · FUTURE</span>
+      </aside>
+
     </section>
 
-    <!-- WHY TERLIS STRIP -->
-    <!-- This section lists the reasons why a customer should choose this company (their strong points or "pillars"). -->
-    <section class="why-strip" aria-label="Why choose Terlis Power System">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Why Terlis</span>
-          <h2 class="section-title">End-to-End Energy Expertise</h2>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  SECTION .03 — CONTACT                                     -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="s-contact" id="contact" aria-label="Contact Information">
+
+      <!-- Left rail -->
+      <aside class="side-rail side-rail--left" aria-hidden="true">
+        <span class="section-num">.03</span>
+        <div class="scroll-line"></div>
+      </aside>
+
+      <!-- Contact split layout -->
+      <div class="contact-body">
+
+        <!-- Left: info block -->
+        <div class="contact-info reveal">
+          <span class="section-eyebrow">LET'S CONNECT</span>
+          <h2 class="contact-title">CONTACT</h2>
+
+          <dl class="contact-list">
+            <div class="contact-row">
+              <dt class="contact-label">ADDRESS</dt>
+              <dd class="contact-detail">PUNE HQ<br/>
+                <span class="contact-sub">Maharashtra, India</span>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="contact-label">WA.ME</dt>
+              <dd class="contact-detail">
+                <a href="https://wa.me/919518749403" class="contact-link"
+                  target="_blank" rel="noopener noreferrer">+91 95187 49403</a>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="contact-label">E-MAIL</dt>
+              <dd class="contact-detail">
+                <a href="mailto:info@terlis.in" class="contact-link">info@terlis.in</a>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="contact-label">PHONE</dt>
+              <dd class="contact-detail">
+                <a href="tel:+919518749403" class="contact-link">+91 95187 49403</a>
+              </dd>
+            </div>
+          </dl>
         </div>
-        <div class="pillars-grid reveal">
-          <div class="pillar">
-            <div class="pillar-icon-wrap" aria-hidden="true">
-              <svg class="pillar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" />
-              </svg>
+
+        <!-- Right: form block -->
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form" id="contact-form" novalidate
+            aria-label="Contact form">
+            <p class="form-title">GET IN TOUCH</p>
+
+            <div class="form-group">
+              <label class="form-label" for="cf-name">NAME</label>
+              <input class="form-input" type="text" id="cf-name" name="name"
+                autocomplete="name" placeholder="Your full name" required />
             </div>
-            <h3 class="pillar-title">Turnkey Delivery</h3>
-            <p class="pillar-desc">From feasibility to commissioning — one partner, zero gaps.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon-wrap" aria-hidden="true">
-              <svg class="pillar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
-              </svg>
+
+            <div class="form-group">
+              <label class="form-label" for="cf-email">E-MAIL</label>
+              <input class="form-input" type="email" id="cf-email" name="email"
+                autocomplete="email" placeholder="you@example.com" required />
             </div>
-            <h3 class="pillar-title">Technology Agnostic</h3>
-            <p class="pillar-desc">We select the best-fit technology — LFP, Na-ion, or solar — for your specific need.
-            </p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon-wrap" aria-hidden="true">
-              <svg class="pillar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
+
+            <div class="form-group">
+              <label class="form-label" for="cf-message">MESSAGE</label>
+              <textarea class="form-input form-textarea" id="cf-message"
+                name="message" rows="5"
+                placeholder="Tell us about your energy project…" required></textarea>
             </div>
-            <h3 class="pillar-title">Local Expertise</h3>
-            <p class="pillar-desc">Pune-based team with deep knowledge of Maharashtra's grid, regulations, and climate.
-            </p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon-wrap" aria-hidden="true">
-              <svg class="pillar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                <polyline points="17 6 23 6 23 12" />
+
+            <button class="form-submit" type="submit" id="btn-send">
+              SEND MESSAGE
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
               </svg>
-            </div>
-            <h3 class="pillar-title">Proven ROI</h3>
-            <p class="pillar-desc">Our systems are engineered to maximise energy savings and deliver measurable returns.
-            </p>
-          </div>
+            </button>
+          </form>
         </div>
-      </div>
+
+      </div><!-- /contact-body -->
+
     </section>
 
   </main>
 
-  <!-- FOOTER / CONTACT -->
-  <!-- The <footer> tag represents the bottom section of the webpage. It often contains contact information, quick links, and copyright text. -->
-  <footer class="site-footer" id="contact" aria-label="Footer and Contact Information">
-    <div class="container footer-grid">
 
-      <div class="footer-brand">
-        <img src="terlis%20logo.png" alt="Terlis Power System Pvt Ltd" class="footer-logo" />
-        <p class="footer-tagline">Conventional &bull; Non Conventional &bull; Green Energy</p>
-      </div>
-
-      <div class="footer-contact">
-        <h3 class="footer-heading">Get in Touch</h3>
-        <ul class="contact-list" role="list">
-          <li class="contact-item">
-            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-              <polyline points="22,6 12,13 2,6" />
-            </svg>
-            <a href="mailto:terlis.power@gmail.com" class="contact-link">terlis.power@gmail.com</a>
-          </li>
-          <li class="contact-item">
-            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path
-                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.07 1.19 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-            </svg>
-            <a href="tel:+919518749403" class="contact-link">+91 95187 49403</a>
-          </li>
-          <li class="contact-item">
-            <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span class="contact-link">Pune, Maharashtra, India</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-nav">
-        <h3 class="footer-heading">Quick Links</h3>
-        <ul class="footer-links" role="list">
-          <li><a href="#home" class="footer-link">Home</a></li>
-          <li><a href="#solutions" class="footer-link">Solutions</a></li>
-          <li><a href="#tech-lfp" class="footer-link">LFP Technology</a></li>
-          <li><a href="#tech-sodium" class="footer-link">Sodium-ion Technology</a></li>
-          <li><a href="#contact" class="footer-link">Contact</a></li>
-        </ul>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container">
-        <p class="footer-copy">
-          &copy; <span id="year"></span> Terlis Power System Pvt Ltd. All rights reserved. Pune, Maharashtra, India.
-        </p>
-      </div>
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  FOOTER BAR                                                -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; <span id="year"></span> Terlis Power System Pvt Ltd. All Rights Reserved.</span>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home" class="footer-link">HOME</a>
+        <a href="#solutions" class="footer-link">SOLUTIONS</a>
+        <a href="#contact" class="footer-link">CONTACT</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- WHATSAPP FLOATING BUTTON -->
-  <a href="https://wa.me/919518749403" class="whatsapp-fab" id="whatsapp-fab" target="_blank" rel="noopener noreferrer"
-    aria-label="Chat with us on WhatsApp">
-    <svg class="whatsapp-fab__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"
-      aria-hidden="true">
-      <path
-        d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.468 2.027 7.77L0 32l8.437-2.007A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.773-1.853l-.486-.289-5.005 1.191 1.264-4.878-.317-.5A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.927c-.398-.199-2.356-1.162-2.72-1.295-.365-.133-.63-.199-.896.2-.265.398-1.028 1.294-1.26 1.56-.232.265-.464.298-.863.1-.398-.2-1.681-.62-3.202-1.977-1.183-1.056-1.982-2.36-2.213-2.759-.232-.398-.025-.614.174-.812.178-.178.398-.464.597-.696.2-.232.266-.398.398-.663.133-.265.067-.497-.033-.696-.1-.2-.896-2.161-1.228-2.958-.323-.776-.65-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.06.497-.365.398-1.393 1.361-1.393 3.32 0 1.96 1.427 3.854 1.626 4.12.2.265 2.808 4.288 6.804 6.015.951.41 1.694.655 2.272.839.954.303 1.823.26 2.51.158.766-.114 2.356-.963 2.688-1.893.332-.93.332-1.727.232-1.893-.1-.166-.365-.265-.763-.464z" />
+
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/919518749403" class="whatsapp-fab" id="whatsapp-fab"
+    target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.468 2.027 7.77L0 32l8.437-2.007A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.773-1.853l-.486-.289-5.005 1.191 1.264-4.878-.317-.5A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.927c-.398-.199-2.356-1.162-2.72-1.295-.365-.133-.63-.199-.896.2-.265.398-1.028 1.294-1.26 1.56-.232.265-.464.298-.863.1-.398-.2-1.681-.62-3.202-1.977-1.183-1.056-1.982-2.36-2.213-2.759-.232-.398-.025-.614.174-.812.178-.178.398-.464.597-.696.2-.232.266-.398.398-.663.133-.265.067-.497-.033-.696-.1-.2-.896-2.161-1.228-2.958-.323-.776-.65-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.06.497-.365.398-1.393 1.361-1.393 3.32 0 1.96 1.427 3.854 1.626 4.12.2.265 2.808 4.288 6.804 6.015.951.41 1.694.655 2.272.839.954.303 1.823.26 2.51.158.766-.114 2.356-.963 2.688-1.893.332-.93.332-1.727.232-1.893-.1-.166-.365-.265-.763-.464z"/>
     </svg>
   </a>
 
-  <!-- The <script> tag links our JavaScript file (script.js) which adds interactive features to the website, like the mobile menu and scroll animations. -->
   <script src="script.js"></script>
 </body>
 
