@@ -32,7 +32,6 @@
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll(); // set initial state
 
   /* ── 3. Active Nav Link ──────────────────────────────────── */
   const sections  = ['home', 'solutions', 'contact'];
@@ -56,6 +55,10 @@
       link.classList.toggle('active', id === current);
     });
   }
+
+  // Set initial state. Must run after `sections` / `navLinksMap` exist,
+  // otherwise it throws and stops the rest of this script (menu, form…).
+  handleScroll();
 
   /* ── 4. Mobile Hamburger ─────────────────────────────────── */
   const navToggle = $('#nav-toggle');
@@ -138,24 +141,35 @@
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      const btn  = $('#btn-send', this);
-      const name = $('#cf-name', this).value.trim();
+      const btn     = $('#btn-send', this);
+      const nameEl  = $('#cf-name', this);
+      const emailEl = $('#cf-email', this);
+      const msgEl   = $('#cf-message', this);
 
-      // Basic validation feedback
-      if (!name) {
-        $('#cf-name', this).focus();
+      // Basic validation: focus the first empty / invalid field
+      const invalid = [nameEl, emailEl, msgEl].find(el => !el.value.trim() || !el.checkValidity());
+      if (invalid) {
+        invalid.focus();
         return;
       }
 
-      // Optimistic UI update
+      // There is no server, so open the visitor's email app with the
+      // message pre-filled, addressed to the address in the form's action.
+      const to      = this.getAttribute('action').replace(/^mailto:/, '');
+      const subject = `Website enquiry from ${nameEl.value.trim()}`;
+      const body    = `${msgEl.value.trim()}\n\n— ${nameEl.value.trim()}\n${emailEl.value.trim()}`;
+      window.location.href =
+        `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
       if (btn) {
-        btn.textContent = 'MESSAGE SENT ✓';
+        btn.textContent = 'OPENING YOUR EMAIL APP…';
         btn.style.background = 'var(--accent)';
         btn.style.color = 'var(--text)';
         btn.disabled = true;
 
+        // Form is NOT cleared, so nothing is lost if the visitor
+        // closes their email app without sending.
         setTimeout(() => {
-          this.reset();
           btn.textContent = 'SEND MESSAGE';
           btn.style.background = '';
           btn.style.color = '';

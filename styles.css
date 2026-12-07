@@ -900,34 +900,92 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   .nav-link { display: block; padding: 1rem 0; font-size: 0.9rem; }
   .nav-link::after { display: none; }
 
-  .s-hero { padding-top: 72px; }
-  .hero-body { padding: 3rem 1.5rem; }
-  .hero-title { font-size: clamp(4.5rem, 18vw, 8rem); }
+  /* Sections size to their content instead of a forced full screen
+     (avoids big empty gaps on phones). Hero uses svh so the mobile
+     browser address bar doesn't cut it off. */
+  .s-hero { padding-top: 72px; min-height: 100vh; min-height: 100svh; }
+  .s-solutions, .s-contact, .contact-body { min-height: auto; }
 
-  .solutions-body { padding: 3rem 1.5rem; }
+  .hero-body { padding: 3rem 1.5rem; }
+  /* Sized so the longest word ("SUSTAIN.") always fits the screen width */
+  .hero-title { font-size: clamp(2.75rem, 17vw, 8rem); }
+  .hero-eyebrow { letter-spacing: 0.18em; line-height: 1.8; }
+  .hero-subtitle { font-size: 0.7rem; letter-spacing: 0.22em; line-height: 1.9; margin-bottom: 2.5rem; }
+  .hero-meta { margin-bottom: 2.25rem; padding-bottom: 2.25rem; }
+  .meta-label { font-size: 0.6rem; }
+
+  .solutions-body { padding: 3.5rem 1.5rem; }
+  .solutions-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .section-eyebrow { font-size: 0.65rem; }
+  .solutions-title { font-size: clamp(2.5rem, 12vw, 4rem); }
   .solutions-grid { grid-template-columns: 1fr; }
   .sol-card:last-child { grid-column: auto; }
   .sol-card--featured { padding-top: 2.5rem; }
+  .sol-card__num { font-size: 0.62rem; }
+  .sol-card__body { font-size: 0.9rem; line-height: 1.75; }
+  .sol-card__tags li { font-size: 0.6rem; letter-spacing: 0.14em; }
 
-  .contact-info { padding: 3rem 1.5rem; }
-  .contact-form-wrap { padding: 3rem 1.5rem; }
+  .contact-info { padding: 3.5rem 1.5rem; gap: 1.5rem; }
+  .contact-list { gap: 1.5rem; }
+  .contact-row { padding-bottom: 1.5rem; }
+  .contact-label, .form-label { font-size: 0.65rem; letter-spacing: 0.24em; }
+  .contact-sub { display: block; margin-top: 0.2rem; }
+  .contact-link:hover { letter-spacing: normal; }
+  .contact-form-wrap { padding: 3.5rem 1.5rem; }
+  .contact-form { gap: 1.6rem; }
+  /* 16px stops iPhones from auto-zooming when an input is tapped */
+  .form-input { font-size: 16px; }
 
-  .footer-inner { padding-inline: 1.5rem; flex-direction: column; text-align: center; }
+  .footer-inner {
+    padding: 2rem 1.5rem 5.5rem; /* bottom room so the WhatsApp button never covers links */
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  .footer-copy { font-size: 0.6rem; line-height: 1.8; }
+  .footer-nav { gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+  .footer-link { font-size: 0.65rem; padding: 0.75rem 0.9rem; } /* bigger tap targets */
 }
 
 /* ─ Small phone (≤ 480px) ─ */
 @media (max-width: 480px) {
-  .hero-title { font-size: clamp(4rem, 22vw, 6rem); }
-  .hero-meta { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .nav-bar { padding-inline: 1.25rem; }
+  .brand-sub { font-size: 0.46rem; letter-spacing: 0.08em; }
+
+  .hero-body { padding: 2.5rem 1.25rem; }
+  /* Stats sit side by side in three columns instead of a tall stack */
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+  }
   .meta-divider { display: none; }
-  .hero-cta { width: 100%; justify-content: space-between; }
+  .meta-num { font-size: 1.35rem; }
+  .meta-label { font-size: 0.55rem; letter-spacing: 0.12em; line-height: 1.4; }
+  .hero-cta { width: 100%; justify-content: space-between; font-size: 0.75rem; }
 
-  .solutions-title { font-size: 2.5rem; }
-  .contact-title { font-size: 2.5rem; }
-  .form-title { font-size: 1.8rem; }
+  .solutions-body { padding: 3rem 1.25rem; }
+  .contact-info { padding: 3rem 1.25rem; }
+  .contact-form-wrap { padding: 3rem 1.25rem; }
+  .contact-title { font-size: clamp(2.25rem, 11vw, 2.75rem); }
+  .form-title { font-size: clamp(1.5rem, 7vw, 1.8rem); }
 
-  .whatsapp-fab { bottom: 18px; right: 16px; width: 48px; height: 48px; }
-  .whatsapp-fab svg { width: 24px; height: 24px; }
+  .whatsapp-fab { bottom: 18px; right: 16px; width: 50px; height: 50px; }
+  .whatsapp-fab svg { width: 26px; height: 26px; }
+}
+
+/* ─ Very narrow phones (≤ 360px) ─ */
+@media (max-width: 360px) {
+  .brand-sub { white-space: normal; max-width: 11rem; line-height: 1.4; }
+  .meta-label { letter-spacing: 0.06em; }
 }
 
 
@@ -1113,6 +1171,8 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
     align-items: center;
   }
 
+  /* All cards share one grid cell, so the carousel is always as tall as
+     its tallest card: switching cards no longer makes the page jump. */
   .cflow-stage {
     position: static;
     transform: none;
@@ -1125,30 +1185,41 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   }
 
   .cflow-card {
-    position: static;
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-area: 1 / 1;
     margin: 0;
     width: 100%;
     min-height: auto;
+    padding: 2rem 1.5rem;
     transform: none !important;
-    opacity: 1 !important;
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
     filter: none !important;
-    display: none;             /* hide all, show only active below */
+    display: flex;
     cursor: default;
     border: 1px solid var(--accent);
     border-top: 2px solid var(--accent);
     background: rgba(22, 56, 50, 0.75);
     box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transition: opacity 0.45s var(--ease), visibility 0.45s;
   }
   .cflow-card.active {
-    display: flex;
+    opacity: 1 !important;
+    visibility: visible;
+    pointer-events: auto;
   }
 
-  /* Hide arrows on mobile — use dots instead */
+  /* Hide arrows on mobile — use the labelled tabs + swipe instead */
   .cflow-arrow { display: none; }
 
-  .cflow-dots { margin-top: 1.5rem; }
+  .cflow-dots { margin-top: 1.5rem; gap: 0.5rem; }
+  .cflow-dot { font-size: 0.65rem; padding: 0.85em 1.1em; } /* easy to tap */
 }
 
 @media (max-width: 480px) {
-  .cflow-dot { font-size: 0.5rem; padding: 0.4em 0.9em; }
+  .cflow-dots { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+  .cflow-dot { padding: 0.85em 0.3em; letter-spacing: 0.12em; }
 }

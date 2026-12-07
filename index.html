@@ -363,8 +363,13 @@
           applyTransforms();
         }
 
+        // On phones/tablets, don't auto-advance: it swaps the text while
+        // someone is reading. Visitors swipe or tap the tabs instead.
+        const noAuto = window.matchMedia('(max-width: 820px)');
+
         function startAuto() {
           clearInterval(autoTimer);
+          if (noAuto.matches) return;
           autoTimer = setInterval(function () { goTo(active + 1); }, INTERVAL);
         }
 
