@@ -880,6 +880,12 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   .side-rail { display: none; }
 
   .nav-bar { padding-inline: 1.5rem; }
+  /* Full company name: same font, scaled to stay on one line beside the menu button */
+  .brand-word {
+    font-size: clamp(0.75rem, 3.7vw, 1.25rem);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
 
   .nav-toggle { display: flex; }
   .nav-links {
@@ -984,6 +990,7 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
 
 /* ─ Very narrow phones (≤ 360px) ─ */
 @media (max-width: 360px) {
+  .brand-word { letter-spacing: 0.06em; }
   .brand-sub { white-space: normal; max-width: 11rem; line-height: 1.4; }
   .meta-label { letter-spacing: 0.06em; }
 }
